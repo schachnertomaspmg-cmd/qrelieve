@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Código QR para imprimir en 3D gratis | QRelieve</title>
+  <meta name="claude:search" content="Generador de códigos QR para imprimir en 3D. Se pega un enlace o los datos de una red wifi, se eligen colores, estilo de puntos y un emoji o logo, y se descarga el QR en PNG, SVG, 3MF a dos colores o STL como soporte de mesa, llavero o placa de pared, con vista previa 3D que se puede girar. Página limpia en blanco y naranja con espacios de anuncio marcados y aviso de cookies.">
+
+  <meta name="description" content="Crea gratis un código QR para imprimir en 3D: llavero, soporte de mesa o placa. Descarga en 3MF a dos colores (o STL), PNG y SVG. Sin registro.">
+  <link rel="canonical" href="https://schachnertomaspmg-cmd.github.io/qrelieve/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#16181d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:site_name" content="QRelieve">
+  <meta property="og:title" content="Código QR para imprimir en 3D: llavero, soporte y placa">
+  <meta property="og:description" content="Pega tu enlace, elige colores y descarga tu QR en 3MF a dos colores, listo para tu impresora 3D. Gratis y sin registro.">
+  <meta property="og:url" content="https://schachnertomaspmg-cmd.github.io/qrelieve/">
+  <meta property="og:image" content="https://schachnertomaspmg-cmd.github.io/qrelieve/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg?v=20261226" type="image/svg+xml">
+
+  <!-- Aviso de cookies: consent.js. Los anuncios solo se cargan después de que la persona acepta. -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261226">
+
+  <script type="importmap">
+  { "imports": {
+      "three": "./lib/vendor/three/three.module.min.js",
+      "three/addons/": "./lib/vendor/three/addons/"
+  } }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "QRelieve — Código QR para imprimir en 3D",
+    "url": "https://schachnertomaspmg-cmd.github.io/qrelieve/",
+    "description": "Generador gratuito de códigos QR personalizados que se descargan como objeto 3D a dos colores (3MF) o STL: llavero, soporte de mesa y placa de pared. También en PNG y SVG.",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Cualquiera (navegador web)",
+    "inLanguage": "es",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "¿Qué es un archivo 3MF y por qué es mejor que el STL?",
+        "acceptedAnswer": { "@type": "Answer", "text": "El 3MF es el formato moderno de impresión 3D. A diferencia del STL, guarda varias piezas y sus colores en un solo archivo, así que al abrirlo en Bambu Studio, PrusaSlicer, OrcaSlicer o Cura la base y el código en relieve ya aparecen separados y con su color." } },
+      { "@type": "Question", "name": "¿El QR impreso en 3D se puede escanear con el celular?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí, siempre que haya contraste entre los dos colores (por ejemplo base blanca y código negro) y que cada cuadradito del código mida al menos 1,5 mm. La herramienta te avisa en tiempo real si el contraste o el tamaño no son suficientes." } },
+      { "@type": "Question", "name": "¿Cómo imprimo el QR a dos colores si mi impresora solo tiene un extrusor?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Usa un cambio de filamento por capa: en el programa de tu impresora agrega una pausa o cambio de color justo en la primera capa del relieve. Imprime la base en un color y el código en otro." } },
+      { "@type": "Question", "name": "¿Qué tamaño mínimo debe tener un llavero con QR?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Para un enlace corto, unos 40-45 mm de código suelen bastar. Si el enlace es largo el código tiene más cuadraditos y necesitas más tamaño; la herramienta calcula los milímetros por cuadradito y te avisa." } },
+      { "@type": "Question", "name": "¿Puedo poner el logo de mi negocio en el centro del QR?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Sube tu logo o elige un emoji. En la imagen PNG o SVG se ve a todo color; en el objeto 3D se imprime como silueta en relieve del color del código. Activamos automáticamente la máxima corrección de errores para que siga leyéndose." } },
+      { "@type": "Question", "name": "¿Es gratis? ¿Necesito registrarme?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Es totalmente gratis y sin registro. Todo se genera en tu propio navegador: tus enlaces, contraseñas wifi y logos no se suben a ningún servidor." } },
+      { "@type": "Question", "name": "¿Caduca el código QR?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Es un QR estático: el enlace va escrito dentro del propio código y funcionará mientras la página de destino exista." } }
+    ]
+  }
+  </script>
+
+  <script defer src="consent.js?v=20261226"></script>
+  <script defer src="lib/manifest.js?v=20261226"></script>
+  <script defer src="lib/vendor/qr-code-styling.js?v=20261226"></script>
+  <script defer src="main.js?v=20261226"></script>
+  <script defer src="qr3d.js?v=20261226"></script>
+</head>
+<body>
+<a class="skip-link" href="#herramienta">Saltar a la herramienta</a>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="logo" href="./" aria-label="QRelieve, inicio">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="1" y="5" width="30" height="24" rx="6" fill="#16181d"/><rect x="1" y="1" width="30" height="24" rx="6" fill="#f05a28"/><g fill="#fff"><rect x="6" y="6" width="7" height="7" rx="1.5"/><rect x="19" y="6" width="7" height="7" rx="1.5"/><rect x="6" y="13" width="0" height="0"/><rect x="15" y="15" width="3" height="3"/><rect x="19" y="16" width="3" height="3"/><rect x="23" y="16" width="3" height="3"/><rect x="15" y="19" width="3" height="3"/></g></svg>
+      <span>QR<b>elieve</b></span>
+    </a>
+    <nav class="header-nav" aria-label="Secciones">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#ideas">Ideas</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="hero container">
+    <h1>Código QR para imprimir en 3D</h1>
+    <p class="lead">Pega tu enlace, personaliza el diseño y descárgalo como <strong>llavero, soporte de mesa o placa</strong> en 3MF a dos colores, listo para tu impresora. También en PNG y SVG. Gratis y sin registro.</p>
+  </section>
+
+  <section id="herramienta" class="container" aria-label="Generador de QR 3D">
+    <div class="tool-card" data-state="idle">
+      <noscript><p class="noscript">Esta herramienta necesita JavaScript activado para generar el código QR y el modelo 3D.</p></noscript>
+
+      <!-- 1. CONTENIDO -->
+      <div class="step step-content">
+        <div class="step-head"><span class="step-num">1</span><h2 class="step-title">¿A dónde lleva tu QR?</h2></div>
+        <div class="chips" role="tablist" aria-label="Tipo de contenido">
+          <button type="button" class="chip is-active" data-kind="web" role="tab" aria-selected="true">🔗 Web</button>
+          <button type="button" class="chip" data-kind="carta" role="tab" aria-selected="false">🍽️ Menú</button>
+          <button type="button" class="chip" data-kind="resenas" role="tab" aria-selected="false">⭐ Reseñas Google</button>
+          <button type="button" class="chip" data-kind="instagram" role="tab" aria-selected="false">📷 Instagram</button>
+          <button type="button" class="chip" data-kind="wifi" role="tab" aria-selected="false">📶 WiFi</button>
+        </div>
+        <div class="field-url">
+          <label class="sr-only" for="qr-url">Enlace</label>
+          <input id="qr-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" value="https://www.tu-restaurante.com/menu" placeholder="Pega aquí tu enlace">
+          <p class="hint" id="url-hint">Pega cualquier enlace: tu web, tu menú en PDF, tu tienda…</p>
+        </div>
+        <div class="field-wifi" hidden>
+          <div class="grid-2">
+            <label class="field"><span>Nombre de la red (SSID)</span><input id="wifi-ssid" type="text" autocomplete="off" placeholder="MiLocal_WiFi"></label>
+            <label class="field"><span>Contraseña</span><input id="wifi-pass" type="text" autocomplete="off" placeholder="contraseña"></label>
+          </div>
+          <label class="field"><span>Seguridad</span>
+            <select id="wifi-sec"><option value="WPA">WPA/WPA2/WPA3 (la más común)</option><option value="WEP">WEP (antigua)</option><option value="nopass">Sin contraseña</option></select>
+          </label>
+          <p class="hint">Al escanearlo, el celular se conecta a la red sin teclear la contraseña. No se envía a ningún sitio: se genera en tu navegador.</p>
+        </div>
+      </div>
+
+      <div class="tool-grid">
+        <!-- PREVIEWS -->
+        <div class="previews">
+          <figure class="preview-2d">
+            <div id="qr-canvas" class="qr-canvas" aria-label="Vista previa del código QR"></div>
+            <figcaption>Vista previa 2D</figcaption>
+          </figure>
+          <figure class="preview-3d">
+            <div id="viewer3d" class="viewer3d">
+              <p class="viewer-msg" id="viewer-msg">Preparando vista 3D…</p>
+            </div>
+            <figcaption><span>Vista 3D · arrastra para girar</span><span id="dims" class="dims"></span></figcaption>
+          </figure>
+          <ul class="warnings" id="warnings" aria-live="polite"></ul>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="controls">
+          <div class="step">
+            <div class="step-head"><span class="step-num">2</span><h2 class="step-title">Diseño</h2></div>
+
+            <fieldset class="group">
+              <legend>Estilo de los puntos</legend>
+              <div class="seg" id="style-seg">
+                <button type="button" class="seg-btn is-active" data-style="clasico"><i class="sw sw-clasico"></i>Clásico</button>
+                <button type="button" class="seg-btn" data-style="redondeado"><i class="sw sw-redondeado"></i>Redondeado</button>
+                <button type="button" class="seg-btn" data-style="puntos"><i class="sw sw-puntos"></i>Puntos</button>
+                <button type="button" class="seg-btn" data-style="elegante"><i class="sw sw-elegante"></i>Elegante</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend>Colores <small>(también los de tu impresión 3D)</small></legend>
+              <div class="color-row">
+                <span class="color-label">Base / fondo</span>
+                <div class="swatches" data-target="base"></div>
+                <input type="color" id="color-base" value="#f4f4f0" aria-label="Color personalizado de la base">
+              </div>
+              <div class="color-row">
+                <span class="color-label">Código y texto</span>
+                <div class="swatches" data-target="code"></div>
+                <input type="color" id="color-code" value="#1d1d1f" aria-label="Color personalizado del código">
+              </div>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend>Centro del QR</legend>
+              <div class="center-row">
+                <button type="button" class="emoji-btn is-active" data-emoji="" title="Sin nada">∅</button>
+                <span class="emoji-list" id="center-emojis"></span>
+                <label class="upload-btn">⬆ Logo<input type="file" id="logo-input" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden></label>
+              </div>
+              <p class="hint small" id="center-hint">En 3D, el logo o emoji se imprime como silueta en relieve.</p>
+            </fieldset>
+          </div>
+
+          <div class="step">
+            <div class="step-head"><span class="step-num">3</span><h2 class="step-title">Objeto 3D</h2></div>
+            <div class="formats" id="formats">
+              <button type="button" class="format is-active" data-format="soporte">
+                <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M8 36 L22 6 L30 6 L30 36 Z" fill="currentColor" opacity=".25"/><path d="M8 36 L22 6 M22 6 L30 6 L30 36 L4 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+                <b>Soporte de mesa</b><span>Menús, reseñas</span>
+              </button>
+              <button type="button" class="format" data-format="llavero">
+                <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="12" y="4" width="24" height="32" rx="5" fill="currentColor" opacity=".25" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="10" r="3" fill="#fff" stroke="currentColor" stroke-width="2"/></svg>
+                <b>Llavero</b><span>Con agujero para argolla</span>
+              </button>
+              <button type="button" class="format" data-format="placa">
+                <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="5" y="4" width="38" height="32" rx="4" fill="currentColor" opacity=".25" stroke="currentColor" stroke-width="3"/><circle cx="11" cy="10" r="2.5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="37" cy="10" r="2.5" fill="#fff" stroke="currentColor" stroke-width="2"/></svg>
+                <b>Placa de pared</b><span>Con 2 agujeros</span>
+              </button>
+            </div>
+
+            <div class="grid-2">
+              <label class="field"><span>Texto <small>(opcional)</small></span><input id="label-text" type="text" maxlength="26" placeholder="Nombre del negocio"></label>
+              <label class="field"><span>Emoji junto al texto</span>
+                <select id="label-emoji">
+                  <option value="">Ninguno</option>
+                  <option>⭐</option><option>❤️</option><option>📶</option><option>🍕</option><option>☕</option><option>🍷</option><option>🍺</option><option>🍽️</option><option>📷</option><option>👉</option><option>🎉</option><option>🏠</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field range">
+              <span>Tamaño del código <output id="size-out">75 mm</output></span>
+              <input id="size" type="range" min="25" max="150" step="1" value="75">
+            </label>
+            <label class="field range">
+              <span>Altura del relieve <output id="relief-out">1,2 mm</output></span>
+              <input id="relief" type="range" min="0.6" max="2" step="0.2" value="1.2">
+            </label>
+          </div>
+
+          <div class="downloads">
+            <button type="button" class="btn btn-primary" id="dl-3mf">
+              <span class="btn-main">Descargar 3D · 3MF</span><span class="btn-sub">2 colores, listo para imprimir</span>
+            </button>
+            <div class="dl-row">
+              <button type="button" class="btn btn-ghost" id="dl-png">PNG</button>
+              <button type="button" class="btn btn-ghost" id="dl-svg">SVG</button>
+              <button type="button" class="btn-link" id="dl-stl">STL (impresoras antiguas)</button>
+            </div>
+            <p class="dl-status" id="dl-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+      <p class="privacy">🔒 100 % privado: tu enlace, tu wifi y tu logo se procesan en tu dispositivo y no se suben a ningún servidor.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="ad-slot ad-leaderboard" role="complementary" aria-label="Publicidad">
+      <!-- PEGA AQUÍ SOLO LA ETIQUETA <ins class="adsbygoogle"> DE ADSENSE (banner horizontal 728×90 / adaptable). El script lo carga consent.js tras "Aceptar". -->
+      <span>ANUNCIO</span>
+    </div>
+  </div>
+
+  <section id="como-funciona" class="section container">
+    <h2>Cómo crear tu QR para imprimir en 3D, en 3 pasos</h2>
+    <ol class="steps3">
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="20" rx="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 24h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>1. Pega tu enlace</h3>
+        <p>Tu menú, tu página de reseñas de Google, tu Instagram, tu web o los datos de tu wifi.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="18" cy="20" r="3" fill="currentColor"/><circle cx="28" cy="17" r="3" fill="currentColor"/><circle cx="31" cy="27" r="3" fill="currentColor"/></svg>
+        <h3>2. Dale tu estilo</h3>
+        <p>Elige los dos colores, la forma de los puntos, un logo o emoji y el formato: llavero, soporte o placa.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8v22m-9-9 9 9 9-9M10 38h28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>3. Descarga e imprime</h3>
+        <p>Abre el 3MF en el programa de tu impresora: la base y el código ya salen separados y con su color.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="ideas" class="section container">
+    <h2>Ideas para usar tu QR impreso en 3D</h2>
+    <div class="ideas">
+      <article class="idea"><span class="idea-ico">🍽️</span><h3>Menú del restaurante</h3><p>Un soporte de mesa con el QR de tu menú digital. Duradero, lavable y mucho más elegante que una calcomanía.</p></article>
+      <article class="idea"><span class="idea-ico">⭐</span><h3>“Déjanos una reseña”</h3><p>Coloca un soporte junto a la caja con el enlace directo a tus reseñas de Google. Más reseñas, mejor posición en Maps.</p></article>
+      <article class="idea"><span class="idea-ico">🔑</span><h3>Llaveros para eventos</h3><p>Bodas, cumpleaños, ferias o congresos: un llavero con QR al álbum de fotos, la web del evento o tu perfil.</p></article>
+      <article class="idea"><span class="idea-ico">📶</span><h3>WiFi de alojamientos</h3><p>Una placa de pared en tu cabaña, hotel o cafetería: tus huéspedes se conectan sin preguntar la contraseña.</p></article>
+      <article class="idea"><span class="idea-ico">📷</span><h3>Instagram de tu tienda</h3><p>Un soporte en el mostrador para ganar seguidores mientras tus clientes esperan.</p></article>
+      <article class="idea"><span class="idea-ico">🛠️</span><h3>Talleres y makers</h3><p>Vende llaveros y placas personalizados: genera el archivo de cada cliente en segundos.</p></article>
+    </div>
+  </section>
+
+  <section class="section container prose" id="guia">
+    <h2>Guía: cómo imprimir un código QR en 3D que se escanee a la primera</h2>
+    <p>Un código QR impreso en 3D funciona exactamente igual que uno de papel: el celular busca el contraste entre los cuadraditos oscuros y el fondo claro. Por eso el truco está en imprimirlo <strong>a dos colores</strong>: la base de un color y el código en relieve de otro. Con un solo color, el relieve apenas se distingue y muchos celulares no lo leen.</p>
+    <h3>3MF o STL: qué archivo elegir</h3>
+    <p>El <strong>3MF</strong> es el formato estándar de las impresoras modernas (Bambu Lab, Prusa, Creality con OrcaSlicer, Cura…). Guarda en un único archivo las dos piezas —base y código— con su color asignado, así que al abrirlo solo tienes que confirmar qué filamento va en cada una. El <strong>STL</strong> es más antiguo y no guarda colores: te damos dos archivos (base y relieve) para que los importes juntos y les asignes color a mano.</p>
+    <h3>Tamaño mínimo y colores</h3>
+    <p>Cada cuadradito del código debería medir <strong>al menos 1,5 mm</strong>: por debajo, la boquilla redondea las esquinas y el código pierde definición. Cuanto más largo es el enlace, más cuadraditos tiene el código y más grande debe ser el objeto; usa enlaces cortos siempre que puedas. Elige una base clara y un código oscuro (blanco y negro es lo más fiable) y una altura de relieve de 1–1,5 mm.</p>
+    <h3>Si tu impresora tiene un solo extrusor</h3>
+    <p>No necesitas un sistema multicolor. En el programa de tu impresora, agrega un <strong>cambio de filamento</strong> en la capa donde empieza el relieve: la impresora se pausa, cambias el filamento y continúa. El soporte de mesa está diseñado para imprimirse sin soportes, apoyado sobre su base.</p>
+  </section>
+
+  <div class="container">
+    <div class="ad-slot ad-incontent" role="complementary" aria-label="Publicidad">
+      <!-- PEGA AQUÍ SOLO LA ETIQUETA <ins class="adsbygoogle"> DE ADSENSE (bloque en contenido 300×250 / adaptable) -->
+      <span>ANUNCIO</span>
+    </div>
+  </div>
+
+  <section id="faq" class="section container">
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿Qué es un archivo 3MF y por qué es mejor que el STL?</summary><p>El 3MF es el formato moderno de impresión 3D. A diferencia del STL, guarda varias piezas y sus colores en un solo archivo, así que al abrirlo en Bambu Studio, PrusaSlicer, OrcaSlicer o Cura la base y el código en relieve ya aparecen separados y con su color.</p></details>
+      <details><summary>¿El QR impreso en 3D se puede escanear con el celular?</summary><p>Sí, siempre que haya contraste entre los dos colores (por ejemplo base blanca y código negro) y que cada cuadradito del código mida al menos 1,5 mm. La herramienta te avisa en tiempo real si el contraste o el tamaño no son suficientes.</p></details>
+      <details><summary>¿Cómo imprimo el QR a dos colores si mi impresora solo tiene un extrusor?</summary><p>Usa un cambio de filamento por capa: en el programa de tu impresora agrega una pausa o cambio de color justo en la primera capa del relieve. Imprime la base en un color y el código en otro.</p></details>
+      <details><summary>¿Qué tamaño mínimo debe tener un llavero con QR?</summary><p>Para un enlace corto, unos 40-45 mm de código suelen bastar. Si el enlace es largo el código tiene más cuadraditos y necesitas más tamaño; la herramienta calcula los milímetros por cuadradito y te avisa.</p></details>
+      <details><summary>¿Puedo poner el logo de mi negocio en el centro del QR?</summary><p>Sí. Sube tu logo o elige un emoji. En la imagen PNG o SVG se ve a todo color; en el objeto 3D se imprime como silueta en relieve del color del código. Activamos automáticamente la máxima corrección de errores para que siga leyéndose.</p></details>
+      <details><summary>¿Es gratis? ¿Necesito registrarme?</summary><p>Es totalmente gratis y sin registro. Todo se genera en tu propio navegador: tus enlaces, contraseñas wifi y logos no se suben a ningún servidor.</p></details>
+      <details><summary>¿Caduca el código QR?</summary><p>No. Es un QR estático: el enlace va escrito dentro del propio código y funcionará mientras la página de destino exista.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <p>© 2026 QRelieve · Generador de códigos QR para imprimir en 3D</p>
+    <nav aria-label="Legal"><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html#cookies">Cookies</a><button type="button" class="footer-link" data-cookie-settings>Preferencias de cookies</button></nav>
+  </div>
+</footer>
+
+<!-- POP-UP DE ANUNCIO (se abre DESPUÉS de que empiece la descarga, nunca la bloquea; solo si se aceptaron las cookies) -->
+<dialog class="ad-modal" id="ad-modal" aria-label="Publicidad">
+  <button type="button" class="ad-close" data-close aria-label="Cerrar">×</button>
+  <p class="ad-modal-title">✅ Tu archivo se está descargando</p>
+  <div class="ad-slot ad-modal-slot">
+    <!-- PEGA AQUÍ SOLO LA ETIQUETA <ins class="adsbygoogle"> DE ADSENSE (anuncio del pop-up 300×250) -->
+    <span>ANUNCIO</span>
+  </div>
+  <button type="button" class="btn btn-ghost" data-close>Cerrar y seguir</button>
+</dialog>
+
+<!-- NOTIFICACIÓN DE ESQUINA (solo si se aceptaron las cookies) -->
+<aside class="ad-toast" id="ad-toast" aria-label="Publicidad" hidden>
+  <button type="button" class="ad-close" id="ad-toast-close" aria-label="Cerrar">×</button>
+  <div class="ad-slot ad-toast-slot">
+    <!-- PEGA AQUÍ SOLO LA ETIQUETA <ins class="adsbygoogle"> DE ADSENSE (notificación pequeña) -->
+    <span>ANUNCIO</span>
+  </div>
+</aside>
+</body>
+</html>
